@@ -14,16 +14,24 @@ export type Sdk = { readonly root: string; readonly adb: string; readonly emulat
 export async function findSdk(
 	env: NodeJS.ProcessEnv = process.env,
 	home: string = homedir(),
+	platform: NodeJS.Platform = process.platform,
 ): Promise<Sdk | undefined> {
+	const windows = platform === "win32";
 	const roots = [
 		env.ANDROID_HOME,
 		env.ANDROID_SDK_ROOT,
-		join(home, "Android", "Sdk"),
-		join(home, "Library", "Android", "sdk"),
+		...(windows
+			? [join(env.LOCALAPPDATA || join(home, "AppData", "Local"), "Android", "Sdk")]
+			: [join(home, "Android", "Sdk"), join(home, "Library", "Android", "sdk")]),
 	];
 	for (const root of roots) {
 		if (root === undefined || root === "") continue;
-		const sdk = { root, adb: join(root, "platform-tools", "adb"), emulator: join(root, "emulator", "emulator") };
+		const suffix = windows ? ".exe" : "";
+		const sdk = {
+			root,
+			adb: join(root, "platform-tools", `adb${suffix}`),
+			emulator: join(root, "emulator", `emulator${suffix}`),
+		};
 		try {
 			await Promise.all([access(sdk.adb), access(sdk.emulator)]);
 			return sdk;

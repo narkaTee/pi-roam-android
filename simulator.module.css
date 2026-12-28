@@ -118,16 +118,6 @@
 	font: var(--semantic-typography-ui-secondary);
 }
 
-.retry {
-	padding: 0;
-	border: 0;
-	background: none;
-	color: var(--semantic-color-text-primary);
-	font: inherit;
-	text-decoration: underline;
-	cursor: pointer;
-}
-
 /* Over the live screen, which goes on below it. */
 .feedback {
 	position: absolute;

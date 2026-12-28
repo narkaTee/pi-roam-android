@@ -1,8 +1,38 @@
 # Android simulator
 
 The Android emulator beside the chat: people watch and use the app an agent builds, live and together, and send it
-annotated feedback; agents start the emulator, install and launch apps, look at the screen, tap and type. It works with
-any Android app: how the app is built is the project's business, not the plugin's.
+annotated feedback; agents start the emulator, install and launch apps, look at the screen, tap and type.
+It should work with any Android app: how the app is built is the project's business, not the plugin's.
+
+The simulator beside the chat:
+
+![Android simulator view in Pi Roam](assets/app%20pane.png)
+
+Annotate the screen and send feedback to the agent:
+
+![Annotated simulator screen and feedback form](assets/comment.png)
+
+Only tested on Linux, the SDK discovery could fall over on other platforms but it tries it's best. 🙃
+
+## What it needs
+
+Install the plugin on the machine running Pi Roam:
+
+```sh
+pi-roam plugin install git:github.com/narkaTee/pi-roam-android
+```
+
+It also needs:
+
+- An Android SDK with the emulator and a virtual device on the machine Pi runs on (Android Studio installs both), found
+  by `ANDROID_HOME`, `ANDROID_SDK_ROOT` or at `~/Android/Sdk` (macOS: `~/Library/Android/sdk`; Windows:
+  `%LOCALAPPDATA%\Android\Sdk`). Windows support is intended but has not been tested end to end.
+- A browser with WebCodecs, on https or localhost.
+- From another computer or a phone: Pi's remote access (Global, Radius connection). A slow connection gets fewer frames.
+
+The emulator runs without a window and keeps running when the plugin reloads or Pi restarts; one that Android Studio
+started is used as it is. The screen comes from [scrcpy](https://github.com/Genymobile/scrcpy)'s server
+(`vendor/scrcpy`, Apache-2.0).
 
 ## What it adds
 
@@ -27,17 +57,6 @@ device. Everyone who may watch sees everything on the device: don't sign in to p
 
 `narkatee__android__simulator`: `make`, `start`, `stop`, `install`, `launch`, `screenshot`, `elements`, `input`, `logs`
 and `feedback`. `api("narkatee__android__simulator")` describes them.
-
-## What it needs
-
-- An Android SDK with the emulator and a virtual device on the machine Pi runs on (Android Studio installs both), found
-  by `ANDROID_HOME`, `ANDROID_SDK_ROOT` or at `~/Android/Sdk` (macOS: `~/Library/Android/sdk`).
-- A browser with WebCodecs, on https or localhost.
-- From another computer or a phone: Pi's remote access (Global, Radius connection). A slow connection gets fewer frames.
-
-The emulator runs without a window and keeps running when the plugin reloads or Pi restarts; one that Android Studio
-started is used as it is. The screen comes from [scrcpy](https://github.com/Genymobile/scrcpy)'s server
-(`vendor/scrcpy`, Apache-2.0).
 
 ## Develop
 

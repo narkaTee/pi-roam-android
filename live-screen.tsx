@@ -2,7 +2,7 @@
 // Typing goes through a text field nobody sees, which has the focus while the screen is used: it takes what a phone's
 // keyboard, an input method or a paste enters, as any field does.
 
-import { EmptyState } from "@earendil-works/elanor-react";
+import { Button, EmptyState } from "@earendil-works/elanor-react";
 import { type Access, useAction, useMessages } from "@earendil-works/pi-roam/v1/web";
 import {
 	type KeyboardEvent,
@@ -132,9 +132,9 @@ function Screen({
 			{state === "broken" ? (
 				<p className={styles.over} role="alert">
 					{t("brokenVideo")}{" "}
-					<button className={styles.retry} onClick={retry} type="button">
+					<Button density="compact" hierarchy="tertiary" onClick={retry}>
 						{t("retry")}
-					</button>
+					</Button>
 				</p>
 			) : null}
 		</div>
