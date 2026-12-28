@@ -1,0 +1,193 @@
+/* The simulator's view: a bar along the top, the device's screen as large as the rest allows. Elanor's tokens only. */
+
+.simulator {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-block-size: 0;
+	block-size: 100%;
+	background: var(--semantic-color-background-canvas);
+}
+
+.bar {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-gap-x-small) var(--semantic-dimension-space-gap-small);
+	border-block-end: 1px solid var(--semantic-color-border-secondary);
+	background: var(--semantic-color-background-surface);
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+
+.group {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	flex: none;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.spacer {
+	flex: 1;
+}
+
+.watchers {
+	display: flex;
+	gap: var(--semantic-dimension-space-gap-xx-small);
+	flex: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.watchers li {
+	padding-inline: var(--semantic-dimension-space-gap-x-small);
+	border: 1px solid var(--semantic-color-border-secondary);
+	border-radius: var(--semantic-dimension-radius-full);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+	white-space: nowrap;
+}
+
+.watchers li[data-active] {
+	border-color: var(--semantic-color-focus-ring);
+	color: var(--semantic-color-text-primary);
+}
+
+.body {
+	position: relative;
+	display: flex;
+	flex: 1;
+	min-block-size: 0;
+}
+
+.stage {
+	position: relative;
+	display: flex;
+	flex: 1;
+	align-items: center;
+	justify-content: center;
+	min-block-size: 0;
+	min-inline-size: 0;
+	padding: var(--semantic-dimension-space-gap-small);
+}
+
+.screen {
+	display: block;
+	max-inline-size: 100%;
+	max-block-size: 100%;
+	border-radius: var(--semantic-dimension-radius-medium);
+	object-fit: contain;
+}
+
+.screen[data-controls] {
+	cursor: crosshair;
+	/* A finger on it is the device's: the page neither scrolls nor zooms. */
+	touch-action: none;
+}
+
+.stage:has(.typing:focus-visible) .screen {
+	outline: 2px solid var(--semantic-color-focus-ring);
+	outline-offset: 2px;
+}
+
+/* Never seen, but there: a hidden field takes no focus. 16px keeps iOS from zooming in on it. */
+.typing {
+	position: absolute;
+	inset-block-end: 0;
+	inset-inline-start: 50%;
+	inline-size: 1px;
+	block-size: 1px;
+	padding: 0;
+	border: 0;
+	font-size: 16px;
+	opacity: 0;
+	pointer-events: none;
+	resize: none;
+}
+
+.over {
+	position: absolute;
+	margin: 0;
+	padding: var(--semantic-dimension-space-gap-small);
+	border-radius: var(--semantic-dimension-radius-medium);
+	background: var(--semantic-color-background-surface);
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.retry {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--semantic-color-text-primary);
+	font: inherit;
+	text-decoration: underline;
+	cursor: pointer;
+}
+
+/* Over the live screen, which goes on below it. */
+.feedback {
+	position: absolute;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	background: var(--semantic-color-background-canvas);
+}
+
+.form {
+	display: flex;
+	flex-direction: column;
+	flex: none;
+	gap: var(--semantic-dimension-space-gap-small);
+	padding: var(--semantic-dimension-space-gap-small);
+	padding-block-end: max(
+		var(--semantic-dimension-space-gap-small),
+		var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))
+	);
+	border-block-start: 1px solid var(--semantic-color-border-secondary);
+}
+
+.hint {
+	margin: 0;
+	color: var(--semantic-color-text-secondary);
+	font: var(--semantic-typography-ui-secondary);
+}
+
+.actions {
+	display: flex;
+	align-items: center;
+	gap: var(--semantic-dimension-space-gap-small);
+}
+
+.log {
+	max-inline-size: 100%;
+	max-block-size: 12rem;
+	overflow: auto;
+	text-align: start;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+/* A sent feedback in the transcript. */
+.sent {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--semantic-dimension-space-gap-x-small);
+}
+
+.said {
+	-webkit-user-select: text;
+	user-select: text;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.sentPicture {
+	max-inline-size: 100%;
+	max-block-size: 20rem;
+	border-radius: var(--semantic-dimension-radius-medium);
+}
